@@ -118,6 +118,8 @@ contract. Quantity normalization supports a narrow configured body-mass policy.
 The toolkit does not claim a general FHIR server, patient-matching engine, or universal EHR
 compatibility. The [evidence ledger](docs/evidence.md) distinguishes public reports from the
 synthetic scenarios they motivate.
+Browse the [case notes](docs/case-notes/README.md) for source evidence, proposed regressions,
+and the boundary between those proposals and current coverage.
 
 Contributions are welcome through [the contributing guide](CONTRIBUTING.md).
 Licensed under [MIT](LICENSE).

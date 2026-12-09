@@ -1,13 +1,17 @@
 # Evidence ledger
 
-Issue bodies were independently retrieved from GitHub on December 8, 2026. They motivate cases;
-the test harness is not an exact reproduction of these implementations. Issue state can change.
+The initial issue bodies were retrieved on December 8, 2026; the expanded source review was
+completed on December 9, 2026. They motivate consumer guarantees; the harness does not reproduce
+the external implementations. Issue state can change.
 
-| Source | Verified issue | Relationship to this corpus |
+The [case notes](case-notes/README.md) record mechanisms, evidence limits, and proposed tests for
+the expanded research, including terminology imports, partitioning, serialization, and freshness.
+
+| Source | Source record | Relationship to this corpus |
 |---|---|---|
 | [HAPI #4638](https://github.com/hapifhir/hapi-fhir/issues/4638) | Reporter observed missing included Patients in dQM/MeasureReport search and suspected a response-size cutoff | Motivates completeness and the omitted-page mutant. The cutoff is a reported hypothesis; this is a different mechanism from the transient 503 injected in A. |
-| [OpenEMR #12378](https://github.com/openemr/openemr/issues/12378) | PUT lacks If-Match/ETag preconditions, risking lost updates | Motivates version reconciliation. B tests delayed ingestion of opaque versions, not OpenEMR's write path. |
-| [HAPI #2653](https://github.com/hapifhir/hapi-fhir/issues/2653) | Re-uploaded conditional-create transaction recreates Observations using identifiers | Motivates replay/idempotency. D performs downstream ingestion replay, not conditional creation or identifier encoding. The ticket was closed at retrieval; the research's older open-state description was stale. |
+| [OpenEMR #12378](https://github.com/openemr/openemr/issues/12378) | Review issue reports missing If-Match/ETag preconditions, risking lost updates | Motivates version reconciliation. B tests delayed ingestion of opaque versions, not OpenEMR's write path. |
+| [HAPI #2653](https://github.com/hapifhir/hapi-fhir/issues/2653) | Maintainer diagnosed unescaped plus decoded as space in a conditional-create search, leading to repeated Observations | Motivates replay/idempotency. D performs downstream ingestion replay, not conditional creation or identifier encoding. The ticket was closed at retrieval; the research's older open-state description was stale. |
 | [FHIR/v2 duplicate question](https://stackoverflow.com/questions/27463373/how-to-avoid-duplicates-when-creating-updating-a-patient-resource-from-v2-messag) | Upstream question about repeated create/update and patient identity | Context only. This corpus does not emulate HL7 v2, conditional writes or patient matching. |
 | [Pathling #2504](https://github.com/aehrc/pathling/issues/2504) | Enhancement for full UCUM conversions in FHIRPath; exact-match behavior is explicitly spec-compliant | Motivates an explicitly configured unit policy. E's incorrect g factor is a seeded application defect, not evidence of a standards violation or a Pathling bug. Ticket was closed at retrieval. |
 
