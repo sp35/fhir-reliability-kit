@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fhir-reliability-kit"
+version = "0.1.0"
+description = "Deterministic FHIR R4 integration scenarios and downstream integrity assertions"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["pydantic==2.10.6", "httpx==0.28.1"]
+
+[project.optional-dependencies]
+reference = ["fastapi==0.115.12", "uvicorn==0.34.0", "psycopg[binary]==3.2.6", "redis==5.2.1"]
+
+[dependency-groups]
+dev = ["pytest==8.3.5", "pytest-asyncio==0.26.0", "testcontainers[postgres,redis]==4.10.0", "ruff==0.11.5", "mypy==1.15.0"]
+
+[project.scripts]
+frk = "fhir_reliability.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fhir_reliability"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+markers = ["integration: real PostgreSQL, Redis Streams and WireMock (requires Docker)"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "reference_app"]
+
+[[tool.mypy.overrides]]
+module = ["redis.*"]
+ignore_missing_imports = true

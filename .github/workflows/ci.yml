@@ -1,0 +1,45 @@
+name: regression
+on: [push, pull_request]
+permissions:
+  contents: read
+env:
+  # Checkout runs git init before fetching; match this repository's object format.
+  GIT_DEFAULT_HASH: sha256
+jobs:
+  pipeline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: astral-sh/setup-uv@v6.0.1
+        with:
+          version: "0.9.17"
+      - run: uv sync --locked --extra reference
+      - run: uv run ruff check . && uv run ruff format --check . && uv run mypy
+      - run: uv run pytest -q --junitxml=reports/junit.xml
+      - uses: actions/upload-artifact@v4.6.2
+        if: always()
+        with:
+          name: integration-reports
+          path: reports/
+  standards:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: astral-sh/setup-uv@v6.0.1
+        with:
+          version: "0.9.17"
+      - uses: actions/setup-java@v4.7.1
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: uv sync --locked
+      - run: uv run python scripts/fetch_validator.py
+      - run: uv run frk validate fixtures/synthetic-patients.json --jar .cache/validator_cli.jar --output reports/standards-initial.json
+      - run: uv run frk validate fixtures/corrected-observation.json --jar .cache/validator_cli.jar --output reports/standards-corrected.json
+      - uses: actions/upload-artifact@v4.6.2
+        if: always()
+        with:
+          name: standards-reports
+          path: reports/

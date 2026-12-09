@@ -1,0 +1,306 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "https://synthetic.example/fhir/Patient/patient-a",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "patient-a",
+        "meta": {
+          "versionId": "p1"
+        },
+        "identifier": [
+          {
+            "system": "urn:frk:synthetic:clinic-a",
+            "value": "shared-001"
+          }
+        ],
+        "name": [
+          {
+            "family": "SyntheticA",
+            "given": [
+              "Test"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://synthetic.example/fhir/Patient/patient-b",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "patient-b",
+        "meta": {
+          "versionId": "p1"
+        },
+        "identifier": [
+          {
+            "system": "urn:frk:synthetic:clinic-b",
+            "value": "shared-001"
+          }
+        ],
+        "name": [
+          {
+            "family": "SyntheticB",
+            "given": [
+              "Test"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://synthetic.example/fhir/Observation/obs-1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-1",
+        "meta": {
+          "versionId": "z9",
+          "lastUpdated": "2025-01-02T00:00:00Z"
+        },
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7",
+              "display": "Body weight"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/patient-a"
+        },
+        "effectiveDateTime": "2025-01-01T08:00:00Z",
+        "valueQuantity": {
+          "value": 70000,
+          "unit": "g",
+          "system": "http://unitsofmeasure.org",
+          "code": "g"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://synthetic.example/fhir/Observation/obs-2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-2",
+        "meta": {
+          "versionId": "z9",
+          "lastUpdated": "2025-01-02T00:00:00Z"
+        },
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7",
+              "display": "Body weight"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/patient-a"
+        },
+        "effectiveDateTime": "2025-01-02T08:00:00Z",
+        "valueQuantity": {
+          "value": 70000,
+          "unit": "g",
+          "system": "http://unitsofmeasure.org",
+          "code": "g"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://synthetic.example/fhir/Observation/obs-3",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-3",
+        "meta": {
+          "versionId": "z9",
+          "lastUpdated": "2025-01-02T00:00:00Z"
+        },
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7",
+              "display": "Body weight"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/patient-a"
+        },
+        "effectiveDateTime": "2025-01-03T08:00:00Z",
+        "valueQuantity": {
+          "value": 71,
+          "unit": "kg",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://synthetic.example/fhir/Observation/obs-4",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-4",
+        "meta": {
+          "versionId": "z9",
+          "lastUpdated": "2025-01-02T00:00:00Z"
+        },
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7",
+              "display": "Body weight"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/patient-a"
+        },
+        "effectiveDateTime": "2025-01-04T08:00:00Z",
+        "valueQuantity": {
+          "value": 155,
+          "unit": "[lb_av]",
+          "system": "http://unitsofmeasure.org",
+          "code": "[lb_av]"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://synthetic.example/fhir/Observation/obs-5",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-5",
+        "meta": {
+          "versionId": "z9",
+          "lastUpdated": "2025-01-02T00:00:00Z"
+        },
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7",
+              "display": "Body weight"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/patient-a"
+        },
+        "effectiveDateTime": "2025-01-05T08:00:00Z",
+        "valueQuantity": {
+          "value": 70500,
+          "unit": "g",
+          "system": "http://unitsofmeasure.org",
+          "code": "g"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://synthetic.example/fhir/Observation/obs-b",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-b",
+        "meta": {
+          "versionId": "z9",
+          "lastUpdated": "2025-01-02T00:00:00Z"
+        },
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7",
+              "display": "Body weight"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/patient-b"
+        },
+        "effectiveDateTime": "2025-01-01T08:00:00Z",
+        "valueQuantity": {
+          "value": 82000,
+          "unit": "g",
+          "system": "http://unitsofmeasure.org",
+          "code": "g"
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

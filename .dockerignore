@@ -1,0 +1,12 @@
+.git
+.bootstrap
+.venv
+.cache
+reports
+__pycache__
+.publication
+blog
+dist
+.mypy_cache
+.pytest_cache
+.ruff_cache

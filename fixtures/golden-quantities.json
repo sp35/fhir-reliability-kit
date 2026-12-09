@@ -1,0 +1,37 @@
+{
+  "obs-1": [
+    "70",
+    "kg",
+    "available"
+  ],
+  "obs-2": [
+    "70",
+    "kg",
+    "available"
+  ],
+  "obs-3": [
+    "71",
+    "kg",
+    "available"
+  ],
+  "obs-4": [
+    null,
+    null,
+    "quarantined"
+  ],
+  "obs-5": [
+    "70.5",
+    "kg",
+    "available"
+  ],
+  "obs-b": [
+    "82",
+    "kg",
+    "available"
+  ],
+  "corrected-obs-1": [
+    "72",
+    "kg",
+    "available"
+  ]
+}
